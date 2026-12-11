@@ -1,0 +1,23 @@
+[package]
+name = "sigmaos-env"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["SigmaOS Contributors"]
+description = "SigmaOS env — run a program in a modified environment"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "sigmaos_env"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "env"
+path = "src/main.rs"
+
+[dependencies]
+
+[dev-dependencies]
+pretty_assertions = "1.4"
