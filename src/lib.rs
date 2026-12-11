@@ -4,11 +4,9 @@
 use std::collections::HashMap;
 use std::env;
 
-/// Print environment as NAME=VALUE lines, sorted.
+/// Print environment as NAME=VALUE lines in environ order (GNU-compatible).
 pub fn print_env() {
-    let mut vars: Vec<(String, String)> = env::vars().collect();
-    vars.sort();
-    for (k, v) in vars {
+    for (k, v) in env::vars() {
         println!("{k}={v}");
     }
 }
