@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-env"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "env(1)-compatible environment runner"
+upstream = []
+
+[contract]
+provides = ["env"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "Maintained"
