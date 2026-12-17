@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - env(1)-compatible environment runner
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-env-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
