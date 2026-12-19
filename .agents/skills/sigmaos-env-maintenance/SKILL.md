@@ -1,6 +1,6 @@
 ---
 name: sigmaos-env-maintenance
-description: Maintain SigmaOS-env (system): env(1)-compatible environment runner
+description: "Maintain SigmaOS-env (system): env(1)-compatible environment runner"
 ---
 
 # SigmaOS-env Maintenance & Parity Skill
