@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  env
+- Provides:  `env`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
