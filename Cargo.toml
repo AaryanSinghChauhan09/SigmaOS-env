@@ -6,6 +6,7 @@ rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
 description = "env(1)-compatible environment runner"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-env"
 publish = false
 
 [lib]
