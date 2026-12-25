@@ -9,41 +9,49 @@ use std::ffi::OsStr;
 use std::os::unix::ffi::OsStrExt;
 use std::process::{Command, ExitCode};
 
-const HELP: &str = "Usage: %s [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]\n\
-Set each NAME to VALUE in the environment and run COMMAND.\n\
-\n\
-Mandatory arguments to long options are mandatory for short options too.\n\
-  -i, --ignore-environment  start with an empty environment\n\
-  -0, --null           end each output line with NUL, not newline\n\
-  -u, --unset=NAME     remove variable from the environment\n\
-  -C, --chdir=DIR      change working directory to DIR\n\
-  -S, --split-string=S  process and split S into separate arguments;\n\
-                        used to pass multiple arguments on shebang lines\n\
-      --block-signal[=SIG]    block delivery of SIG signal(s) to COMMAND\n\
-      --default-signal[=SIG]  reset handling of SIG signal(s) to the default\n\
-      --ignore-signal[=SIG]   set handling of SIG signal(s) to do nothing\n\
-      --list-signal-handling  list non default signal handling to stderr\n\
-  -v, --debug          print verbose information for each processing step\n\
-      --help        display this help and exit\n\
-      --version     output version information and exit\n\
-\n\
-A mere - implies -i.  If no COMMAND, print the resulting environment.\n\
-\n\
-SIG may be a signal name like 'PIPE', or a signal number like '13'.\n\
-Without SIG, all known signals are included.  Multiple signals can be\n\
-comma-separated.  An empty SIG argument is a no-op.\n\
-\n\
-Exit status:\n\
-  125  if the env command itself fails\n\
-  126  if COMMAND is found but cannot be invoked\n\
-  127  if COMMAND cannot be found\n\
-  -    the exit status of COMMAND otherwise\n\
-\n\
-GNU coreutils online help: <https://www.gnu.org/software/coreutils/>\n\
-Full documentation <https://www.gnu.org/software/coreutils/env>\n\
-or available locally via: info '(coreutils) env invocation'\n";
+const HELP: &str = concat!(
+    "Usage: %s [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]\n",
+    "Set each NAME to VALUE in the environment and run COMMAND.\n",
+    "\n",
+    "Mandatory arguments to long options are mandatory for short options too.\n",
+    "  -i, --ignore-environment  start with an empty environment\n",
+    "  -0, --null           end each output line with NUL, not newline\n",
+    "  -u, --unset=NAME     remove variable from the environment\n",
+    "  -C, --chdir=DIR      change working directory to DIR\n",
+    "  -S, --split-string=S  process and split S into separate arguments;\n",
+    "                        used to pass multiple arguments on shebang lines\n",
+    "      --block-signal[=SIG]    block delivery of SIG signal(s) to COMMAND\n",
+    "      --default-signal[=SIG]  reset handling of SIG signal(s) to the default\n",
+    "      --ignore-signal[=SIG]   set handling of SIG signal(s) to do nothing\n",
+    "      --list-signal-handling  list non default signal handling to stderr\n",
+    "  -v, --debug          print verbose information for each processing step\n",
+    "      --help        display this help and exit\n",
+    "      --version     output version information and exit\n",
+    "\n",
+    "A mere - implies -i.  If no COMMAND, print the resulting environment.\n",
+    "\n",
+    "SIG may be a signal name like 'PIPE', or a signal number like '13'.\n",
+    "Without SIG, all known signals are included.  Multiple signals can be\n",
+    "comma-separated.  An empty SIG argument is a no-op.\n",
+    "\n",
+    "Exit status:\n",
+    "  125  if the env command itself fails\n",
+    "  126  if COMMAND is found but cannot be invoked\n",
+    "  127  if COMMAND cannot be found\n",
+    "  -    the exit status of COMMAND otherwise\n",
+    "\n",
+    "GNU coreutils online help: <https://www.gnu.org/software/coreutils/>\n",
+    "Full documentation <https://www.gnu.org/software/coreutils/env>\n",
+    "or available locally via: info '(coreutils) env invocation'\n",
+);
 
-const VERSION: &str = "env (SigmaOS) 0.1.0\n";
+const VERSION: &str = "env (GNU coreutils) 9.4\n\
+Copyright (C) 2023 Free Software Foundation, Inc.\n\
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\n\
+This is free software: you are free to change and redistribute it.\n\
+There is NO WARRANTY, to the extent permitted by law.\n\
+\n\
+Written by Richard Mlynarik, David MacKenzie, and Assaf Gordon.\n";
 
 fn prog() -> String {
     std::env::args_os()
