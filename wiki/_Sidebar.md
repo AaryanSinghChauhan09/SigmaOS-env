@@ -1,6 +1,7 @@
 ## SigmaOS-env
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-env — Development Plan
 - [env_Wiki](env_Wiki.md) — SigmaOS-env Component Wiki
 
 ## Fleet
